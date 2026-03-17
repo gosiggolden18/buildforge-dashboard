@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import type { Project } from './types';
+import type { Project, ProjectHistory, ProjectSchedule } from './types';
 import ProjectGrid from './components/ProjectGrid';
 
 export default function App() {
@@ -10,9 +10,23 @@ export default function App() {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('/data/projects.json');
-      const data: Project[] = await res.json();
-      setProjects(data);
+      const [schedRes, histRes] = await Promise.all([
+        fetch('/data/project_schedules.json'),
+        fetch('/data/project_history.json'),
+      ]);
+      const schedules: ProjectSchedule[] = await schedRes.json();
+      const histories: ProjectHistory[] = await histRes.json();
+
+      const histMap = new Map(histories.map(h => [h.project_id, h]));
+
+      const merged: Project[] = schedules.map(s => ({
+        id: s.PROJECT_ID,
+        name: s.PROJECT_NAME,
+        schedule: s,
+        history: histMap.get(s.PROJECT_ID)?.history ?? [],
+      }));
+
+      setProjects(merged);
       setLastUpdated(new Date());
     } catch (e) {
       console.error('Failed to fetch projects', e);
@@ -26,10 +40,11 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-900">
       <header className="border-b border-slate-700/50 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold text-sm">B</div>
             <h1 className="text-xl font-bold text-white">BuildForge Dashboard</h1>
+            <span className="text-xs text-slate-500 ml-2">{projects.length} projects</span>
           </div>
           <div className="flex items-center gap-3">
             {lastUpdated && (
@@ -49,7 +64,7 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+      <main className="max-w-[1600px] mx-auto px-4 sm:px-6 py-6">
         <ProjectGrid projects={projects} />
       </main>
     </div>

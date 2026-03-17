@@ -1,27 +1,28 @@
-import type { Build } from '../types';
+import type { BuildEntry, BuildStatus } from '../types';
 
-const STATUS_COLORS = {
-  pass: '#10b981',
-  failed: '#ef4444',
-  died: '#6b7280',
-  cancelled: '#f59e0b',
+const STATUS_COLORS: Record<BuildStatus, string> = {
+  Built: '#10b981',
+  Failed: '#ef4444',
+  Died: '#6b7280',
+  Cancelled: '#f59e0b',
 };
 
 interface Props {
-  builds: Build[];
+  builds: BuildEntry[];
   size?: number;
 }
 
 export default function RingChart({ builds, size = 80 }: Props) {
   const total = builds.length;
-  const counts = { pass: 0, failed: 0, died: 0, cancelled: 0 };
-  builds.forEach((b) => counts[b.result]++);
+  const counts: Record<BuildStatus, number> = { Built: 0, Failed: 0, Died: 0, Cancelled: 0 };
+  builds.forEach((b) => counts[b.STATUS]++);
 
   const r = 34;
   const circumference = 2 * Math.PI * r;
   let offset = 0;
 
-  const arcs = (['pass', 'failed', 'died', 'cancelled'] as const)
+  const order: BuildStatus[] = ['Built', 'Failed', 'Died', 'Cancelled'];
+  const arcs = order
     .filter((k) => counts[k] > 0)
     .map((status) => {
       const frac = counts[status] / total;
@@ -52,7 +53,7 @@ export default function RingChart({ builds, size = 80 }: Props) {
       {arcs}
       <g className="rotate-90 origin-center">
         <text x="50" y="46" textAnchor="middle" className="fill-white text-[14px] font-bold">
-          {counts.pass}/{total}
+          {counts.Built}/{total}
         </text>
         <text x="50" y="60" textAnchor="middle" className="fill-slate-400 text-[9px]">
           pass

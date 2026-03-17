@@ -10,9 +10,9 @@ interface Props {
 }
 
 export default function ProjectCard({ project, selected, onSelect }: Props) {
-  const lastBuild = [...project.builds].sort(
-    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
-  )[0];
+  const lastStatus = project.history.length > 0
+    ? [...project.history].sort((a, b) => new Date(b.BUILD_START).getTime() - new Date(a.BUILD_START).getTime())[0].STATUS
+    : null;
 
   return (
     <div
@@ -27,18 +27,18 @@ export default function ProjectCard({ project, selected, onSelect }: Props) {
       `}
     >
       <div className="flex items-start gap-4">
-        <RingChart builds={project.builds} />
+        <RingChart builds={project.history} />
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-white truncate" title={project.name}>
+          <h3 className="font-semibold text-white truncate text-sm" title={project.name}>
             {project.name}
           </h3>
           <div className="mt-2 space-y-1 text-xs text-slate-400">
-            <p>Last: {relativeTime(project.lastRun)}</p>
-            <p>Next: {relativeTime(project.nextRun)}</p>
+            <p>Last: {project.schedule.LAST_RUN_TS ? relativeTime(project.schedule.LAST_RUN_TS) : '—'}</p>
+            <p>Next: {project.schedule.NEXT_FIRED_TS ? relativeTime(project.schedule.NEXT_FIRED_TS) : '—'}</p>
           </div>
-          {lastBuild && (
+          {lastStatus && (
             <div className="mt-2">
-              <StatusBadge result={lastBuild.result} />
+              <StatusBadge status={lastStatus} />
             </div>
           )}
         </div>
