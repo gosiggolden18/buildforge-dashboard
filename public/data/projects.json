@@ -1,0 +1,74 @@
+[
+  {
+    "id": "api-gateway",
+    "name": "API Gateway Service",
+    "lastRun": "2026-03-17T10:30:00Z",
+    "nextRun": "2026-03-17T14:30:00Z",
+    "builds": [
+      { "tag": "v2.14.3", "timestamp": "2026-03-17T10:30:00Z", "result": "pass", "durationSeconds": 187 },
+      { "tag": "v2.14.2", "timestamp": "2026-03-16T10:30:00Z", "result": "pass", "durationSeconds": 192 },
+      { "tag": "v2.14.1", "timestamp": "2026-03-15T10:30:00Z", "result": "failed", "durationSeconds": 94, "failedStep": "integration-tests", "error": "Connection refused: postgres:5432 - timeout after 30s" },
+      { "tag": "v2.14.0", "timestamp": "2026-03-14T10:30:00Z", "result": "pass", "durationSeconds": 201 }
+    ]
+  },
+  {
+    "id": "web-frontend",
+    "name": "Customer Portal Frontend",
+    "lastRun": "2026-03-17T09:15:00Z",
+    "nextRun": "2026-03-17T15:15:00Z",
+    "builds": [
+      { "tag": "v4.7.0", "timestamp": "2026-03-17T09:15:00Z", "result": "failed", "durationSeconds": 68, "failedStep": "lint", "error": "src/pages/Checkout.tsx(42): 'total' is declared but never used." },
+      { "tag": "v4.6.9", "timestamp": "2026-03-16T09:15:00Z", "result": "pass", "durationSeconds": 124 },
+      { "tag": "v4.6.8", "timestamp": "2026-03-15T09:15:00Z", "result": "pass", "durationSeconds": 118 },
+      { "tag": "v4.6.7", "timestamp": "2026-03-14T09:15:00Z", "result": "cancelled", "durationSeconds": 12 },
+      { "tag": "v4.6.6", "timestamp": "2026-03-13T09:15:00Z", "result": "pass", "durationSeconds": 121 }
+    ]
+  },
+  {
+    "id": "ml-pipeline",
+    "name": "ML Training Pipeline",
+    "lastRun": "2026-03-17T06:00:00Z",
+    "nextRun": "2026-03-18T06:00:00Z",
+    "builds": [
+      { "tag": "run-1842", "timestamp": "2026-03-17T06:00:00Z", "result": "died", "durationSeconds": 2341, "failedStep": "gpu-training", "error": "CUDA out of memory: tried to allocate 2.4 GiB. GPU 0 has 0 bytes free." },
+      { "tag": "run-1841", "timestamp": "2026-03-16T06:00:00Z", "result": "pass", "durationSeconds": 3420 },
+      { "tag": "run-1840", "timestamp": "2026-03-15T06:00:00Z", "result": "pass", "durationSeconds": 3385 }
+    ]
+  },
+  {
+    "id": "auth-service",
+    "name": "Authentication & Authorization Service",
+    "lastRun": "2026-03-17T11:00:00Z",
+    "nextRun": "2026-03-17T13:00:00Z",
+    "builds": [
+      { "tag": "v1.22.5", "timestamp": "2026-03-17T11:00:00Z", "result": "pass", "durationSeconds": 95 },
+      { "tag": "v1.22.4", "timestamp": "2026-03-16T23:00:00Z", "result": "pass", "durationSeconds": 88 },
+      { "tag": "v1.22.3", "timestamp": "2026-03-16T11:00:00Z", "result": "pass", "durationSeconds": 91 },
+      { "tag": "v1.22.2", "timestamp": "2026-03-15T11:00:00Z", "result": "failed", "durationSeconds": 45, "failedStep": "unit-tests", "error": "FAIL src/jwt.test.ts > token expiry > should reject expired tokens\nExpected: 401, Received: 200" }
+    ]
+  },
+  {
+    "id": "infra-deploy",
+    "name": "Infrastructure Terraform Deploy",
+    "lastRun": "2026-03-17T08:00:00Z",
+    "nextRun": "2026-03-18T08:00:00Z",
+    "builds": [
+      { "tag": "deploy-329", "timestamp": "2026-03-17T08:00:00Z", "result": "cancelled", "durationSeconds": 8 },
+      { "tag": "deploy-328", "timestamp": "2026-03-16T08:00:00Z", "result": "pass", "durationSeconds": 312 },
+      { "tag": "deploy-327", "timestamp": "2026-03-15T08:00:00Z", "result": "failed", "durationSeconds": 156, "failedStep": "terraform-apply", "error": "Error: creating EC2 Instance: UnauthorizedOperation: You are not authorized to perform this operation." },
+      { "tag": "deploy-326", "timestamp": "2026-03-14T08:00:00Z", "result": "died", "durationSeconds": 1800, "failedStep": "terraform-plan", "error": "Process killed: OOM (exit code 137)" },
+      { "tag": "deploy-325", "timestamp": "2026-03-13T08:00:00Z", "result": "pass", "durationSeconds": 298 }
+    ]
+  },
+  {
+    "id": "mobile-app",
+    "name": "Mobile App (iOS + Android)",
+    "lastRun": "2026-03-17T07:45:00Z",
+    "nextRun": "2026-03-17T19:45:00Z",
+    "builds": [
+      { "tag": "v3.1.0-rc2", "timestamp": "2026-03-17T07:45:00Z", "result": "pass", "durationSeconds": 540 },
+      { "tag": "v3.1.0-rc1", "timestamp": "2026-03-16T07:45:00Z", "result": "failed", "durationSeconds": 312, "failedStep": "android-build", "error": "Execution failed for task ':app:mergeDebugResources'.\n> Resource mipmap/ic_launcher (org.app) duplicated in multiple APKs" },
+      { "tag": "v3.0.9", "timestamp": "2026-03-15T07:45:00Z", "result": "pass", "durationSeconds": 528 }
+    ]
+  }
+]
