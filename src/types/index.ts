@@ -1,4 +1,10 @@
-export type BuildStatus = 'Built' | 'Failed' | 'Died' | 'Cancelled';
+export type BuildStatus = 'Pass' | 'Failed' | 'Died' | 'Cancelled';
+
+/** Normalize legacy "Built" status to "Pass" */
+export function normalizeBuildStatus(status: string): BuildStatus {
+  if (status === 'Built') return 'Pass';
+  return status as BuildStatus;
+}
 
 export interface BuildEntry {
   BUILD_ID: string;

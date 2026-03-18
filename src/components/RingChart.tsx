@@ -1,7 +1,7 @@
 import type { BuildEntry, BuildStatus } from '../types';
 
 const STATUS_COLORS: Record<BuildStatus, string> = {
-  Built: '#10b981',
+  Pass: '#10b981',
   Failed: '#ef4444',
   Died: '#6b7280',
   Cancelled: '#f59e0b',
@@ -14,14 +14,14 @@ interface Props {
 
 export default function RingChart({ builds, size = 80 }: Props) {
   const total = builds.length;
-  const counts: Record<BuildStatus, number> = { Built: 0, Failed: 0, Died: 0, Cancelled: 0 };
+  const counts: Record<BuildStatus, number> = { Pass: 0, Failed: 0, Died: 0, Cancelled: 0 };
   builds.forEach((b) => counts[b.STATUS]++);
 
   const r = 34;
   const circumference = 2 * Math.PI * r;
   let offset = 0;
 
-  const order: BuildStatus[] = ['Built', 'Failed', 'Died', 'Cancelled'];
+  const order: BuildStatus[] = ['Pass', 'Failed', 'Died', 'Cancelled'];
   const arcs = order
     .filter((k) => counts[k] > 0)
     .map((status) => {
@@ -53,7 +53,7 @@ export default function RingChart({ builds, size = 80 }: Props) {
       {arcs}
       <g className="rotate-90 origin-center">
         <text x="50" y="46" textAnchor="middle" className="fill-white text-[14px] font-bold">
-          {counts.Built}/{total}
+          {counts.Pass}/{total}
         </text>
         <text x="50" y="60" textAnchor="middle" className="fill-slate-400 text-[9px]">
           pass

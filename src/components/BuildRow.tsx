@@ -14,7 +14,10 @@ export default function BuildRow({ build }: { build: BuildEntry }) {
         onClick={() => hasError && setOpen(!open)}
       >
         <span className="font-mono text-slate-300 w-48 shrink-0 truncate" title={build.BUILD_TAG}>{build.BUILD_TAG}</span>
-        <span className="text-slate-400 w-24 shrink-0">{relativeTime(build.BUILD_START)}</span>
+        <span className="text-slate-400 w-48 shrink-0" title={new Date(build.BUILD_START).toLocaleString()}>
+          {new Date(build.BUILD_START).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+          <span className="text-slate-500 ml-1">({relativeTime(build.BUILD_START)})</span>
+        </span>
         <StatusBadge status={build.STATUS} />
         <span className="text-slate-400 ml-auto">{formatDuration(build.DURATION_SECONDS)}</span>
         {hasError && (

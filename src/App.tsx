@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import type { Project, ProjectHistory, ProjectSchedule } from './types';
+import { normalizeBuildStatus } from './types';
 import ProjectGrid from './components/ProjectGrid';
 
 export default function App() {
@@ -23,7 +24,10 @@ export default function App() {
         id: s.PROJECT_ID,
         name: s.PROJECT_NAME,
         schedule: s,
-        history: histMap.get(s.PROJECT_ID)?.history ?? [],
+        history: (histMap.get(s.PROJECT_ID)?.history ?? []).map(h => ({
+          ...h,
+          STATUS: normalizeBuildStatus(h.STATUS),
+        })),
       }));
 
       setProjects(merged);

@@ -1,7 +1,7 @@
 import type { BuildStatus } from '../types';
 
 const colors: Record<BuildStatus, { bg: string; text: string }> = {
-  Built: { bg: 'bg-emerald-500/20', text: 'text-emerald-400' },
+  Pass: { bg: 'bg-emerald-500/20', text: 'text-emerald-400' },
   Failed: { bg: 'bg-red-500/20', text: 'text-red-400' },
   Died: { bg: 'bg-gray-500/20', text: 'text-gray-400' },
   Cancelled: { bg: 'bg-amber-500/20', text: 'text-amber-400' },
